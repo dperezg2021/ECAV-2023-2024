@@ -1,179 +1,163 @@
-% Ejercicio1
+%% Exercise 1
+clear; close all; clc;
 
-A = [1 2 -1 3;
-     2 0 2 -1;
-    -1 1 1 -1;
-     3 3 -1 2];
+A = [1  2 -1  3;
+     2  0  2 -1;
+    -1  1  1 -1;
+     3  3 -1  2];
+b = [-8; 13; 8; -1];
 
-B = [ -8; 13; 8; -1];
+solution = A \ b;
+disp(solution);
 
-inversa = inv(A);
+%% Exercise 2
+clear; close all; clc;
 
-Sol = inversa *B
-%% 
+A = [1 3  4;
+     7 8 -4;
+     0 4  2];
+b = [10; 5; 9];
 
-% Ejercicio2
+OperacionesMatriz(A, b);
 
-A = [ 1 3 4;
-      7 8 -4;
-      0 4 2];
-B = [10; 5; 9];
+%% Exercise 3
+clear; close all; clc;
 
-OperacionesMatriz(A,B)
-%% 
-%Ejercicio3 
+matrixSize = input('Indique el tamaño de la matriz: ');
+A = randi([0, 9], matrixSize);
 
-%Pregunta el tamaño de la matriz
+evenColumns = A(:, 2:2:end);
+mainDiagonal = diag(A);
+transposedA = A';
 
-num = input ("Indique el tamaño de la matriz\n");
+maxValues = max(transposedA);
+minValues = min(transposedA);
+meanValues = mean(transposedA);
+varianceValues = var(transposedA);
 
-A = fix (10*rand(num) )
-B = [];
+disp(A);
+disp(evenColumns);
+disp(mainDiagonal);
+disp(maxValues);
+disp(minValues);
+disp(meanValues);
+disp(varianceValues);
 
-for j = 2:2:num
-    B = [B A(:,j)];
+%% Exercise 4
+clear; close all; clc;
+
+resultString = strjoin(string(50:-1:1), ' ');
+disp("Result: " + resultString);
+
+%% Exercise 5
+clear; close all; clc;
+
+maxDim = 100;
+rankTimes = zeros(maxDim, 1);
+detTimes = zeros(maxDim, 1);
+
+for dim = 1:maxDim
+    A = rand(dim);
+    
+    tic;
+    rank(A);
+    rankTimes(dim) = toc;
+    
+    tic;
+    det(A);
+    detTimes(dim) = toc;
 end
-B
-M_diagoanl = diag(A)
-A_traspuesta = A';
-Val_max = max (A_traspuesta)
-Val_min = min (A_traspuesta)
-valor_medio = mean(A_traspuesta)
-Varianza = var(A_traspuesta)
-%% Ejercicio 4
-clear all; close all; clc;
-
-cadena=[];
-for d = 50:-1:1
-    cadena = [cadena num2str(d)];
-
-    if d >1 
-        cadena = [cadena, ' '];
-    end
-end
-disp (['cadena_resultante: ', cadena]);
-%% Ejercico 5
-clear all; close all; clc;
-
-A= []; %inicializamos a 0 la matriz 0 
- for dimension = 1 :100 
-     A = rand(dimension)
-     tic; %calcular tiempo de cálculo rango
-        rango_matriz = rank(A);
-     r(dimension) = toc; %detener tempo y obtener el tiempo transcurrido
-    tic;%caclular tiempo determinante
-        determinante_matriz = det(A);
-    d(dimension) = toc; 
- end
- A
- matriz_rangos = r';
- matriz_determinantes = d';
 
 figure;
 
-subplot(2,1,1);
-plot (1:100, matriz_rangos, '-o','LineWidth',1.5);
-title('Grafica de rangos');
-xlabel('Tamaño de la matriz');
-ylabel('Tiempo(seg)');
-legend('Tiempo de calculo del rango');
+subplot(2, 1, 1);
+plot(1:maxDim, rankTimes, '-o', 'LineWidth', 1.5);
+title('Rank Computation Time');
+xlabel('Matrix Size');
+ylabel('Time (s)');
+legend('Rank');
 
-subplot(2,1,2);
-plot (1:100, matriz_determinantes, '-o','LineWidth',1.5);
-title('Grafica de determinantes');
-xlabel('Tamaño de la matriz');
-ylabel('Tiempo(seg)');
-legend('Tiempo de calculo del Determinante');
+subplot(2, 1, 2);
+plot(1:maxDim, detTimes, '-o', 'LineWidth', 1.5);
+title('Determinant Computation Time');
+xlabel('Matrix Size');
+ylabel('Time (s)');
+legend('Determinant');
 
-%% Ejercicio 6
-close all;
-clear all;
-clc;
+%% Exercise 6
+clear; close all; clc;
 
-for i = 1 :100
-matriz(:,:,i)= rand(2);
+matrices = rand(2, 2, 100);
+matrix80 = matrices(:, :, 80);
 
-end
-matriz_80 = matriz(:,:,80);
-matriz_80
-matriz(:,:,40) = [5 6;
-                  7 8];
+matrices(:, :, 40) = [5 6; 7 8];
+matrix40 = matrices(:, :, 40);
 
-matriz_40 = matriz (:,:,40)
-f = reshape(matriz, [1, 400]);
-f 
+flattenedVector = reshape(matrices, 1, []);
 
-%% Ejercicio 7 
-close all;
-clear all;
-clc;
+disp(matrix80);
+disp(matrix40);
+disp(flattenedVector);
 
-imagen = imread('niebla_640x456 (1).jpg');
-bits_pixel = numel(class(imagen));
+%% Exercise 7
+clear; close all; clc;
 
-pixel_mayor_128 = sum(imagen(:)>128);
+image = imread('niebla_640x456 (1).jpg');
+info = whos('image');
+bitsPerPixel = (info.bytes * 8) / numel(image);
+pixelsAbove128 = sum(image(:) > 128);
 
-fprintf('Bits por pixel: %d\n', bits_pixel);
-fprintf('Número de pixeles que superan el valor de 128 %d\n', pixel_mayor_128);
+fprintf('Bits per pixel: %d\n', bitsPerPixel);
+fprintf('Pixels greater than 128: %d\n', pixelsAbove128);
 
-%% Ejercicio 8
-close all;
-clear all;
-clc;
+%% Exercise 8
+clear; close all; clc;
 
 x = linspace(-5, 5, 100);
 y = linspace(-5, 5, 100);
-[X, Y] = meshgrid(x,y);
+[X, Y] = meshgrid(x, y);
 
-Z = Y.*sin(pi*(X/5)) + 5 *cos((X^2 + Y^2)/4) + cos(X+Y) * cos(3*X - Y) + sin(X +Y)
+Z = Y .* sin(pi * (X / 5)) + ...
+    5 * cos((X.^2 + Y.^2) / 4) + ...
+    cos(X + Y) .* cos(3*X - Y) + ...
+    sin(X + Y);
 
 figure;
 
-%superficie
-
 subplot(1, 3, 1);
-surf(X,Y,Z);
-xlabel('X');
-ylabel('Y');
-zlabel('Z');
-title('Superficie');
+surf(X, Y, Z);
+xlabel('X'); ylabel('Y'); zlabel('Z');
+title('Surface');
 
-%malla
 subplot(1, 3, 2);
-mesh(X,Y,Z);
-xlabel('X');
-ylabel('Y');
-zlabel('Z');
-title('Superficie con malla');
+mesh(X, Y, Z);
+xlabel('X'); ylabel('Y'); zlabel('Z');
+title('Mesh');
 
-%Contorno
 subplot(1, 3, 3);
-contourf(X,Y,Z);
-xlabel('X');
-ylabel('Y');
-title('Contorno');
+contourf(X, Y, Z);
+xlabel('X'); ylabel('Y');
+title('Contour');
 
-%% Ejercicio 9 
+%% Exercise 9
+clear; close all; clc;
 
-clear all;
-close all;
-clc;
 syms x
+expr = x^3 + 3*x - 5;
 
-d= x^3 +3*x -5;
+derivative = diff(expr);
+integralExpr = int(expr);
+roots = solve(expr);
 
-derivada = diff(d)
-integral = int(d)
-resolu = solve(d)
+A = [1  2 -1  3;
+     2  0  2 -1;
+    -1  1  1 -1;
+     3  3 -1  2];
+b = [-8; 13; 8; -1];
 
+matrixSolution = linsolve(A, b);
 
-
-A = [1 2 -1 3;
-     2 0 2 -1;
-    -1 1 1 -1;
-     3 3 -1 2];
-
-B = [ -8; 13; 8; -1];
-
-solucion_matriz = linsolve(A, B)
-
+disp(derivative);
+disp(integralExpr);
+disp(roots);
+disp(matrixSolution);
